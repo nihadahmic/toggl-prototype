@@ -1,0 +1,311 @@
+.pinned-tasks {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pinned-tasks--collapsed {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.pinned-tasks__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.pinned-tasks__row {
+  display: grid;
+  align-items: stretch;
+}
+
+.pinned-tasks__gutter-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pinned-tasks__collapse-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.pinned-tasks__collapse-toggle:hover {
+  background: var(--color-sidebar-bg);
+}
+
+.pinned-tasks__summary {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.pinned-tasks__summary:hover {
+  color: var(--color-text-primary);
+}
+
+.pinned-tasks__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px;
+  font-size: 13px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.pinned-tasks__bar--teal {
+  background: var(--color-teal-light);
+  border-left-color: var(--color-teal);
+}
+
+.pinned-tasks__bar--salmon {
+  background: var(--color-salmon-light);
+  border-left-color: var(--color-salmon);
+}
+
+.pinned-tasks__bar--running {
+  box-shadow: inset 0 0 0 1.5px var(--color-purple);
+}
+
+.pinned-tasks__bar--completed .pinned-tasks__title,
+.pinned-tasks__bar--completed .pinned-tasks__meta {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.pinned-tasks__chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pinned-tasks__checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-text-muted);
+  background: #fff;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.pinned-tasks__bar--completed .pinned-tasks__checkbox {
+  background: var(--color-purple);
+  border-color: var(--color-purple);
+}
+
+.pinned-tasks__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pinned-tasks__row--narrow .pinned-tasks__text {
+  white-space: normal;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.pinned-tasks__row--narrow .pinned-tasks__bar {
+  align-items: flex-start;
+  padding: 6px;
+}
+
+.pinned-tasks__row--narrow .pinned-tasks__chevron,
+.pinned-tasks__row--narrow .pinned-tasks__checkbox {
+  display: none;
+}
+
+.pinned-tasks__bar--teal .pinned-tasks__title {
+  font-weight: 700;
+  color: var(--color-teal-text);
+}
+
+.pinned-tasks__bar--salmon .pinned-tasks__title {
+  font-weight: 700;
+  color: var(--color-salmon-text);
+}
+
+.pinned-tasks__sep {
+  color: var(--color-text-muted);
+}
+
+.pinned-tasks__meta {
+  color: var(--color-text-secondary);
+}
+
+.pinned-tasks__play {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-purple);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.pinned-tasks__bar:hover .pinned-tasks__play,
+.pinned-tasks__bar--running .pinned-tasks__play {
+  opacity: 1;
+}
+
+.pinned-tasks__bar--running .pinned-tasks__play {
+  background: var(--color-salmon-text);
+}
+
+.pinned-tasks__popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 21;
+  width: 280px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  padding: 14px;
+  cursor: default;
+}
+
+.pinned-tasks__popover-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pinned-tasks__checkbox--popover {
+  width: 18px;
+  height: 18px;
+}
+
+.pinned-tasks__popover-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pinned-tasks__popover-icon {
+  color: var(--color-text-muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pinned-tasks__popover-close:hover {
+  color: var(--color-text-primary);
+}
+
+.pinned-tasks__popover-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  padding: 6px 0;
+}
+
+.pinned-tasks__popover-row-icon {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.pinned-tasks__popover-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pinned-tasks__popover-tag {
+  background: var(--color-teal-light);
+  color: var(--color-teal-text);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pinned-tasks__popover-date {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.pinned-tasks__popover-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.pinned-tasks__save-button {
+  border: none;
+  background: var(--color-purple);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.pinned-tasks__save-button:hover {
+  background: var(--color-purple-dark);
+}

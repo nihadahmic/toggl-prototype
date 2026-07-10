@@ -74,6 +74,53 @@
   cursor: pointer;
 }
 
+.datenav__dropdown-wrap {
+  position: relative;
+}
+
+.datenav__dropdown-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.datenav__dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 11;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 4px;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.datenav__dropdown-item {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.datenav__dropdown-item:hover {
+  background: var(--color-sidebar-bg);
+}
+
+.datenav__dropdown-item--active {
+  background: var(--color-nav-active-bg);
+  color: var(--color-nav-active-text);
+  font-weight: 600;
+}
+
 .datenav__view-toggles {
   display: flex;
   align-items: center;
@@ -81,65 +128,4 @@
   border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 2px;
-}
-
-.day-header {
-  display: flex;
-  align-items: flex-start;
-  border-bottom: 1px solid var(--color-border-light);
-  flex-shrink: 0;
-}
-
-.day-header__zoom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  width: 56px;
-  padding-top: 10px;
-  flex-shrink: 0;
-  border-right: 1px solid var(--color-border-light);
-}
-
-.day-header__zoom-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border: none;
-  background: transparent;
-  border-radius: 6px;
-  color: var(--color-text-muted);
-  cursor: pointer;
-}
-
-.day-header__zoom-button:hover {
-  background: var(--color-sidebar-bg);
-}
-
-.day-header__label {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 10px 16px;
-}
-
-.day-header__date-num {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--color-text-primary);
-}
-
-.day-header__date-text {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  line-height: 1.5;
-}
-
-.day-header__hours {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--color-text-muted);
 }

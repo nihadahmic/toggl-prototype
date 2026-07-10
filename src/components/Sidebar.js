@@ -35,7 +35,7 @@ const FavoriteItem = ({ color, label }) => (
   </div>
 );
 
-function Sidebar() {
+function Sidebar({ runningLabel }) {
   return (
     <div className="sidebar">
       <div className="icon-rail">
@@ -63,7 +63,12 @@ function Sidebar() {
         <nav className="sidebar__nav">
           <div className="sidebar__section">
             <div className="sidebar__section-label">Track</div>
-            <NavItem icon={<IconClock />} label="Timer" active />
+            <NavItem
+              icon={<IconClock />}
+              label="Timer"
+              active
+              trailing={runningLabel ? <span className="nav-item__timer">{runningLabel}</span> : null}
+            />
             <NavItem icon={<IconActivity />} label="My activity" />
           </div>
 

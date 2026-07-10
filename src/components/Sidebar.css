@@ -196,3 +196,10 @@
   color: var(--color-purple);
   font-weight: 600;
 }
+
+.nav-item__timer {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-nav-active-text);
+  font-weight: 600;
+}

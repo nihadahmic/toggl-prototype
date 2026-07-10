@@ -155,6 +155,46 @@ export const IconDollar = (props) => (
   </svg>
 );
 
+export const IconStop = (props) => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff" {...props}>
+    <rect x="6" y="6" width="12" height="12" rx="2" />
+  </svg>
+);
+
+export const IconCheck = (props) => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="m5 13 4 4L19 7" />
+  </svg>
+);
+
+export const IconExternalLink = (props) => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+    <path d="M15 3h6v6M10 14 21 3" />
+  </svg>
+);
+
+export const IconMoreHorizontal = (props) => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <circle cx="5" cy="12" r="1.8" />
+    <circle cx="12" cy="12" r="1.8" />
+    <circle cx="19" cy="12" r="1.8" />
+  </svg>
+);
+
+export const IconClose = (props) => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" {...props}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
+
+export const IconTag = (props) => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M11 3H4v7l10 10 7-7L11 3Z" />
+    <circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none" />
+  </svg>
+);
+
 export const IconVideoCamera = (props) => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
     <rect x="3" y="6" width="12" height="12" rx="2" />

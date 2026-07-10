@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './DateNav.css';
 import {
   IconChevronLeft,
@@ -9,74 +10,92 @@ import {
   IconGridView,
   IconSettings,
   IconSidebarToggle,
-  IconPlusSmall,
-  IconMinusSmall,
 } from './Icons';
 
-function DateNav() {
+const VIEW_OPTIONS = [
+  { id: 'day', label: 'Day' },
+  { id: '3days', label: '3 Days' },
+  { id: '5days', label: '5 Days' },
+  { id: 'week', label: 'Week' },
+];
+
+function DateNav({ rangeLabel, viewMode, onSetViewMode, onPrev, onNext, onToday }) {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const currentViewLabel = VIEW_OPTIONS.find((v) => v.id === viewMode)?.label || 'Day';
+
   return (
-    <>
-      <div className="datenav">
-        <div className="datenav__left">
-          <button className="datenav__icon-button">
-            <IconChevronLeft />
-          </button>
-          <div className="datenav__date">
-            <IconCalendar width={15} height={15} />
-            <span>Jul 13 2026</span>
-          </div>
-          <button className="datenav__icon-button">
-            <IconChevronRight />
-          </button>
-          <button className="datenav__today-button">Today</button>
+    <div className="datenav">
+      <div className="datenav__left">
+        <button className="datenav__icon-button" onClick={onPrev} aria-label="Previous">
+          <IconChevronLeft />
+        </button>
+        <div className="datenav__date">
+          <IconCalendar width={15} height={15} />
+          <span>{rangeLabel}</span>
         </div>
-
-        <div className="datenav__right">
-          <button className="datenav__day-dropdown">
-            Day <IconChevronDown />
-          </button>
-          <div className="datenav__view-toggles">
-            <button className="datenav__icon-button datenav__icon-button--active">
-              <IconCalendar />
-            </button>
-            <button className="datenav__icon-button">
-              <IconSplitView />
-            </button>
-            <button className="datenav__icon-button">
-              <IconListView />
-            </button>
-            <button className="datenav__icon-button">
-              <IconGridView />
-            </button>
-          </div>
-          <button className="datenav__icon-button">
-            <IconSettings />
-          </button>
-          <button className="datenav__icon-button">
-            <IconSidebarToggle />
-          </button>
-        </div>
+        <button className="datenav__icon-button" onClick={onNext} aria-label="Next">
+          <IconChevronRight />
+        </button>
+        <button className="datenav__today-button" onClick={onToday}>
+          Today
+        </button>
       </div>
 
-      <div className="day-header">
-        <div className="day-header__zoom">
-          <button className="day-header__zoom-button">
-            <IconMinusSmall />
+      <div className="datenav__right">
+        <div className="datenav__dropdown-wrap">
+          <button
+            className="datenav__day-dropdown"
+            onClick={() => setDropdownOpen((v) => !v)}
+          >
+            {currentViewLabel} <IconChevronDown />
           </button>
-          <button className="day-header__zoom-button">
-            <IconPlusSmall />
+          {dropdownOpen && (
+            <>
+              <div
+                className="datenav__dropdown-backdrop"
+                onClick={() => setDropdownOpen(false)}
+              />
+              <div className="datenav__dropdown-menu">
+                {VIEW_OPTIONS.map((option) => (
+                  <button
+                    key={option.id}
+                    className={`datenav__dropdown-item${
+                      option.id === viewMode ? ' datenav__dropdown-item--active' : ''
+                    }`}
+                    onClick={() => {
+                      onSetViewMode(option.id);
+                      setDropdownOpen(false);
+                    }}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        <div className="datenav__view-toggles">
+          <button className="datenav__icon-button datenav__icon-button--active">
+            <IconCalendar />
+          </button>
+          <button className="datenav__icon-button">
+            <IconSplitView />
+          </button>
+          <button className="datenav__icon-button">
+            <IconListView />
+          </button>
+          <button className="datenav__icon-button">
+            <IconGridView />
           </button>
         </div>
-        <div className="day-header__label">
-          <span className="day-header__date-num">13</span>
-          <span className="day-header__date-text">
-            Mon
-            <br />
-            <span className="day-header__hours">– / 1h 15m</span>
-          </span>
-        </div>
+        <button className="datenav__icon-button">
+          <IconSettings />
+        </button>
+        <button className="datenav__icon-button">
+          <IconSidebarToggle />
+        </button>
       </div>
-    </>
+    </div>
   );
 }
 
