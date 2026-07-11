@@ -1,8 +1,15 @@
 import { useEffect, useRef } from 'react';
 import './Calendar.css';
-import { IconClock, IconDollar, IconVideoCamera } from './Icons';
-import { toISODate, isSameDay, formatWeekdayShort } from '../dateUtils';
-import { EVENTS_BY_DATE } from '../mockData';
+import {
+  IconClock,
+  IconDollar,
+  IconVideoCamera,
+  IconChecklist,
+  IconFolder,
+  IconCheckCircle,
+  IconActivity,
+} from './Icons';
+import { toISODate, isSameDay, formatWeekdayShort, formatDurationShort } from '../dateUtils';
 
 const DAY_START_HOUR = 1; // 1 AM
 const DAY_END_HOUR = 23; // 11 PM (last labeled row)
@@ -24,16 +31,145 @@ const formatHour = (hour) => {
 const hourToTop = (hour, minute = 0) =>
   (hour - DAY_START_HOUR + minute / 60) * HOUR_HEIGHT;
 
-const formatDurationShort = (totalMinutes) => {
-  if (!totalMinutes) return null;
-  const h = Math.floor(totalMinutes / 60);
-  const m = totalMinutes % 60;
-  if (h === 0) return `${m}m`;
-  if (m === 0) return `${h}h`;
-  return `${h}h ${m}m`;
+const formatClockTime = (hour) => {
+  const h = Math.floor(hour);
+  const m = Math.round((hour - h) * 60);
+  const display = h % 12 === 0 ? 12 : h % 12;
+  return `${display}:${String(m).padStart(2, '0')}`;
 };
 
-function Calendar({ dates, today }) {
+const formatTimeRange = (startHour, endHour) =>
+  `${formatClockTime(startHour)}–${formatClockTime(endHour)}`;
+
+const APP_INITIALS = {
+  'VS Code': 'VS',
+  GitHub: 'GH',
+  Chrome: 'CH',
+  Slack: 'SL',
+  Terminal: 'TM',
+};
+
+function AppIcon({ name }) {
+  return (
+    <span className="calendar__event-app-icon" title={name}>
+      {APP_INITIALS[name] || name.slice(0, 2).toUpperCase()}
+    </span>
+  );
+}
+
+function CalendarEvent({ event }) {
+  const style = {
+    top: hourToTop(event.startHour),
+    height: HOUR_HEIGHT * (event.endHour - event.startHour),
+  };
+
+  if (event.kind === 'incomplete') {
+    const className = event.project
+      ? 'calendar__event calendar__event--incomplete calendar__event--incomplete-salmon'
+      : 'calendar__event calendar__event--incomplete';
+    return (
+      <div className={className} style={style}>
+        <div className="calendar__event-title">{event.title}</div>
+        {event.project ? (
+          <div className="calendar__event-badge">
+            <IconFolder width={12} height={12} /> {event.project}
+            {event.task && ` · ${event.task}`}
+          </div>
+        ) : (
+          <>
+            <div className="calendar__event-badge">
+              <IconFolder width={12} height={12} /> Add project
+            </div>
+            <div className="calendar__event-badge">
+              <IconChecklist width={12} height={12} /> Add task
+            </div>
+          </>
+        )}
+        <div className="calendar__event-footer">
+          <span className="calendar__event-duration">
+            <IconCheckCircle width={12} height={12} /> {event.durationLabel} logged
+          </span>
+          <span className="calendar__event-note">
+            {event.billable ? 'Billable' : 'Not billable'}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (event.kind === 'calendar') {
+    return (
+      <div className="calendar__event calendar__event--calendar" style={style}>
+        <IconVideoCamera className="calendar__event-icon" />
+        <span className="calendar__event-label">{event.title}</span>
+        <span className="calendar__event-inline-duration">
+          <IconChecklist width={10} height={10} /> {event.durationLabel} planned
+        </span>
+      </div>
+    );
+  }
+
+  if (event.kind === 'activity-draft') {
+    return (
+      <div className="calendar__event calendar__event--activity-draft" style={style}>
+        <div className="calendar__event-app-row">
+          {event.apps.map((app) => (
+            <AppIcon name={app} key={app} />
+          ))}
+        </div>
+        <div className="calendar__event-signal-line">
+          <span className="calendar__event-title">
+            <IconActivity width={11} height={11} /> {event.durationLabel} recorded
+          </span>
+        </div>
+        <div className="calendar__event-helper">
+          Generate timesheet to turn this into logged time
+        </div>
+      </div>
+    );
+  }
+
+  if (event.kind === 'planned') {
+    return (
+      <div className="calendar__event calendar__event--planned" style={style}>
+        <div className="calendar__event-title">{event.title}</div>
+        <div className="calendar__event-badge">
+          <IconFolder width={12} height={12} /> Add project
+        </div>
+        <div className="calendar__event-badge">
+          <IconChecklist width={12} height={12} /> Add task
+        </div>
+        <div className="calendar__event-footer">
+          <span className="calendar__event-duration">
+            <IconChecklist width={12} height={12} /> {event.durationLabel} planned
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  // confirmed: a normal logged time entry
+  return (
+    <div className="calendar__event calendar__event--confirmed" style={style}>
+      <div className="calendar__event-title">{event.title}</div>
+      <div className="calendar__event-meta">
+        {event.project}
+        {event.task && ` · ${event.task}`}
+      </div>
+      <div className="calendar__event-footer">
+        <span className="calendar__event-duration">
+          <IconClock width={12} height={12} />
+          {formatTimeRange(event.startHour, event.endHour)} · {event.durationLabel}
+        </span>
+        {event.billable && (
+          <IconDollar width={13} height={13} className="calendar__event-dollar" />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Calendar({ dates, today, eventsByDate }) {
   const scrollRef = useRef(null);
   const singleDay = dates.length === 1;
 
@@ -56,7 +192,7 @@ function Calendar({ dates, today }) {
         {dates.map((date) => {
           const iso = toISODate(date);
           const isToday = isSameDay(date, today);
-          const totalMinutes = (EVENTS_BY_DATE[iso] || []).reduce(
+          const totalMinutes = (eventsByDate[iso] || []).reduce(
             (sum, e) => sum + (e.endHour - e.startHour) * 60,
             0
           );
@@ -71,11 +207,6 @@ function Calendar({ dates, today }) {
               </span>
               {!singleDay && durationLabel && (
                 <span className="calendar-headers__duration">{durationLabel}</span>
-              )}
-              {singleDay && (
-                <span className="calendar-headers__duration">
-                  {durationLabel ? `${durationLabel} tracked` : 'No time tracked'}
-                </span>
               )}
             </div>
           );
@@ -97,7 +228,7 @@ function Calendar({ dates, today }) {
         >
           {dates.map((date) => {
             const iso = toISODate(date);
-            const events = EVENTS_BY_DATE[iso] || [];
+            const events = eventsByDate[iso] || [];
             return (
               <div className="calendar__column" key={iso}>
                 {HOURS.map((hour) => {
@@ -113,42 +244,9 @@ function Calendar({ dates, today }) {
                   );
                 })}
 
-                {events.map((event) =>
-                  event.compact ? (
-                    <div
-                      className="calendar__event calendar__event--salmon"
-                      key={event.id}
-                      style={{
-                        top: hourToTop(event.startHour),
-                        height: HOUR_HEIGHT * (event.endHour - event.startHour),
-                      }}
-                    >
-                      <span className="calendar__event-label">{event.title}</span>
-                      <IconVideoCamera className="calendar__event-video" />
-                    </div>
-                  ) : (
-                    <div
-                      className="calendar__event calendar__event--teal"
-                      key={event.id}
-                      style={{
-                        top: hourToTop(event.startHour),
-                        height: HOUR_HEIGHT * (event.endHour - event.startHour),
-                      }}
-                    >
-                      <div className="calendar__event-title">{event.title}</div>
-                      <div className="calendar__event-meta">
-                        {event.project} · {event.client}
-                      </div>
-                      <div className="calendar__event-desc">{event.desc}</div>
-                      <div className="calendar__event-footer">
-                        <span className="calendar__event-duration">
-                          <IconClock width={12} height={12} /> {event.durationLabel}
-                        </span>
-                        <IconDollar width={13} height={13} className="calendar__event-dollar" />
-                      </div>
-                    </div>
-                  )
-                )}
+                {events.map((event) => (
+                  <CalendarEvent event={event} key={event.id} />
+                ))}
               </div>
             );
           })}

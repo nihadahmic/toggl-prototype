@@ -81,3 +81,12 @@ export const formatRangeLabel = (dates) => {
   const endLabel = `${MONTHS[end.getMonth()]} ${end.getDate()} ${end.getFullYear()}`;
   return `${startLabel} - ${endLabel}`;
 };
+
+export const formatDurationShort = (totalMinutes) => {
+  if (!totalMinutes) return null;
+  const h = Math.floor(totalMinutes / 60);
+  const m = totalMinutes % 60;
+  if (h === 0) return `${m}m`;
+  if (m === 0) return `${h}h`;
+  return `${h}h ${m}m`;
+};

@@ -243,3 +243,18 @@ export const IconMinusSmall = (props) => (
     <path d="M5 12h14" />
   </svg>
 );
+
+export const IconSparkle = (props) => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M12 2c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6Z" />
+    <path d="M19 15c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8Z" />
+  </svg>
+);
+
+export const IconAlertCircle = (props) => (
+  <svg {...base} {...props}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7.5v6" />
+    <circle cx="12" cy="16.5" r="0.9" fill="currentColor" stroke="none" />
+  </svg>
+);

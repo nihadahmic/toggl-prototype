@@ -10,6 +10,10 @@ import {
   IconGridView,
   IconSettings,
   IconSidebarToggle,
+  IconCheckCircle,
+  IconChecklist,
+  IconActivity,
+  IconSparkle,
 } from './Icons';
 
 const VIEW_OPTIONS = [
@@ -19,7 +23,19 @@ const VIEW_OPTIONS = [
   { id: 'week', label: 'Week' },
 ];
 
-function DateNav({ rangeLabel, viewMode, onSetViewMode, onPrev, onNext, onToday }) {
+function DateNav({
+  rangeLabel,
+  viewMode,
+  onSetViewMode,
+  onPrev,
+  onNext,
+  onToday,
+  showTimesheetTools,
+  loggedLabel,
+  plannedLabel,
+  recordedLabel,
+  onOpenTimesheet,
+}) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const currentViewLabel = VIEW_OPTIONS.find((v) => v.id === viewMode)?.label || 'Day';
 
@@ -42,6 +58,26 @@ function DateNav({ rangeLabel, viewMode, onSetViewMode, onPrev, onNext, onToday 
       </div>
 
       <div className="datenav__right">
+        {showTimesheetTools && (
+          <div className="datenav__timesheet-group">
+            <span className="datenav__activity-status">
+              <IconCheckCircle width={13} height={13} />
+              {loggedLabel} logged
+            </span>
+            <span className="datenav__activity-status">
+              <IconChecklist width={13} height={13} />
+              {plannedLabel} planned
+            </span>
+            <span className="datenav__activity-status">
+              <IconActivity width={13} height={13} />
+              {recordedLabel} recorded
+            </span>
+            <button className="datenav__generate-button" onClick={onOpenTimesheet}>
+              <IconSparkle />
+              Generate timesheet
+            </button>
+          </div>
+        )}
         <div className="datenav__dropdown-wrap">
           <button
             className="datenav__day-dropdown"

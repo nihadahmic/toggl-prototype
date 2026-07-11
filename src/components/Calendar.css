@@ -232,3 +232,144 @@
 .calendar__event-video {
   flex-shrink: 0;
 }
+
+/* Pre-review, logged-but-incomplete: neutral, unconfirmed */
+.calendar__event--incomplete {
+  background: var(--color-sidebar-bg);
+  border: 1px dashed var(--color-text-faint);
+  padding: 8px 10px;
+}
+
+.calendar__event-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: 3px;
+}
+
+.calendar__event-note {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+
+/* Pre-review entry whose project is already known: tint with the
+   project's color (StyleCo = salmon) instead of the neutral placeholder */
+.calendar__event--incomplete-salmon {
+  background: var(--color-salmon-light);
+  border: 1px dashed var(--color-salmon);
+}
+
+/* Planned: light purple, whether from a calendar event or a planned task */
+.calendar__event--planned {
+  background: var(--color-nav-active-bg);
+  border: 1px dashed var(--color-purple);
+  padding: 8px 10px;
+}
+
+/* Calendar events get their own distinct color, kept compact/one-line */
+.calendar__event--calendar {
+  background: var(--color-teal-light);
+  border: 1px dashed var(--color-teal);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.calendar__event-icon {
+  color: var(--color-teal-text);
+  flex-shrink: 0;
+}
+
+.calendar__event--calendar .calendar__event-label {
+  color: var(--color-teal-text);
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar__event-inline-duration {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--color-teal-text);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Recorded activity signal: raw, not yet reviewed or logged */
+.calendar__event--activity-draft {
+  background: var(--color-sidebar-bg);
+  border: 1px dashed var(--color-text-faint);
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calendar__event-app-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.calendar__event-app-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.calendar__event-signal-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calendar__event--activity-draft .calendar__event-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.calendar__event--activity-draft .calendar__event-duration {
+  flex-shrink: 0;
+}
+
+.calendar__event-helper {
+  font-size: 10.5px;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Confirmed / approved state: StyleCo brand color */
+.calendar__event--confirmed {
+  background: var(--color-salmon-light);
+  border: 1px solid var(--color-salmon);
+  padding: 8px 10px;
+}
+
+.calendar__event--confirmed .calendar__event-title {
+  color: var(--color-salmon-text);
+}
+
